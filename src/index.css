@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  .toolbar-button {
+    @apply p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 
+           transition-colors duration-200 cursor-pointer;
+  }
+  
+  .app-icon {
+    @apply w-16 h-16 rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 
+           transition-all duration-200 cursor-pointer bg-gradient-to-br from-blue-500 to-purple-600
+           flex items-center justify-center text-white text-2xl font-bold;
+  }
+  
+  .profile-tab {
+    @apply px-4 py-2 rounded-lg cursor-pointer transition-all duration-200
+           hover:bg-gray-100 dark:hover:bg-gray-700;
+  }
+  
+  .profile-tab.active {
+    @apply bg-primary-100 dark:bg-primary-900 text-primary-700 dark:text-primary-300;
+  }
+}
+
+:root {
+  --background: 0 0% 100%;
+  --foreground: 222.2 84% 4.9%;
+  --border: 214.3 31.8% 91.4%;
+}
+
+.dark {
+  --background: 222.2 84% 4.9%;
+  --foreground: 210 40% 98%;
+  --border: 217.2 32.6% 17.5%;
+}
